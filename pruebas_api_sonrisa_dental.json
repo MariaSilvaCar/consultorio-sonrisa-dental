@@ -1,0 +1,79 @@
+{
+  "info": {
+    "name": "API Sonrisa Dental - ACA Ingeniería Web",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Health Check - Verificar servidor (GET)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/"
+      }
+    },
+    {
+      "name": "2. Listar todos los servicios (GET)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/servicios"
+      }
+    },
+    {
+      "name": "3. Obtener servicio inexistente - Error 404 (GET)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/servicios/9999"
+      }
+    },
+    {
+      "name": "4. Listar todas las citas (GET)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/citas"
+      }
+    },
+    {
+      "name": "5. Crear nueva cita válida - 201 (POST)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"paciente_nombre\": \"María López\",\n  \"paciente_correo\": \"maria@correo.com\",\n  \"fecha\": \"2026-07-15\",\n  \"hora\": \"14:00\",\n  \"servicio_id\": 2\n}"
+        },
+        "url": "http://localhost:3000/api/citas"
+      }
+    },
+    {
+      "name": "6. Crear cita sin datos - Error 400 (POST)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "http://localhost:3000/api/citas"
+      }
+    },
+    {
+      "name": "7. Actualizar estado de cita - 200 (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"Atendida\"\n}"
+        },
+        "url": "http://localhost:3000/api/citas/1"
+      }
+    },
+    {
+      "name": "8. Eliminar cita - 200 (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/api/citas/1"
+      }
+    }
+  ]
+}
